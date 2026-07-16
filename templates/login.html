@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexaBank — Secure Authentication</title>
+    <meta name="description" content="Secure login for NexaBank.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="login-body">
+
+<div class="login-container">
+    <!-- Left Panel: Branding / Imagery -->
+    <div class="login-left">
+        <div class="login-brand">
+            <div class="login-brand-icon">N</div>
+            <div class="login-brand-text">
+                <span class="l-brand-name">NexaBank</span>
+                <span class="l-brand-tag">Cyber-Telemetry Secured</span>
+            </div>
+        </div>
+        
+        <div class="login-hero-text">
+            <h1>Next-Generation<br>Retail Banking.</h1>
+            <p>Experience seamless, zero-latency transactions protected by AegisQuant real-time threat correlation.</p>
+        </div>
+        
+        <!-- Animated Rings / Decor -->
+        <div class="login-decor">
+            <div class="l-ring l-ring-1"></div>
+            <div class="l-ring l-ring-2"></div>
+        </div>
+    </div>
+    
+    <!-- Right Panel: Login Form -->
+    <div class="login-right">
+        <div class="login-glass-card">
+            <h2>Welcome Back</h2>
+            <p class="login-sub">Enter your credentials to access your secure portal.</p>
+            
+            <form id="login-form" class="login-form">
+                <div class="l-field-group">
+                    <label class="l-label">Customer ID / Email</label>
+                    <input type="text" id="login-user" class="l-input" placeholder="you@example.com" required>
+                </div>
+                
+                <div class="l-field-group">
+                    <label class="l-label">Secure Password</label>
+                    <input type="password" id="login-pass" class="l-input" placeholder="••••••••" required>
+                </div>
+                
+                <div class="l-form-options">
+                    <label class="l-checkbox-wrap">
+                        <input type="checkbox" checked>
+                        <span>Remember me</span>
+                    </label>
+                    <a href="#" class="l-forgot">Forgot Password?</a>
+                </div>
+                
+                <button type="submit" class="l-submit-btn" id="login-btn">
+                    <span id="login-btn-text">Secure Login</span>
+                    <span id="login-btn-loader" class="btn-loader d-none">●●●</span>
+                </button>
+                
+                <div id="login-toast" class="field-toast d-none"></div>
+            </form>
+            
+            <div class="l-security-badge">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                Protected by AegisQuant™
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/login.js') }}"></script>
+</body>
+</html>

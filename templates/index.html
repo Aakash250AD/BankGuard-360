@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexaBank — Secure Banking & Cyber-Telemetry Platform</title>
+    <meta name="description" content="NexaBank: AI-Driven Cyber-Transactional Correlation Engine for next-generation retail banking security.">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<!-- ══════════════════════ GLOBAL NAV ══════════════════════ -->
+<nav class="global-nav" id="global-nav">
+    <div class="nav-left">
+        <div class="nav-brand">
+            <div class="brand-icon">N</div>
+            <div class="brand-text">
+                <span class="brand-name">NexaBank</span>
+                <span class="brand-tagline">Secure Banking, Redefined</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="nav-center">
+        <div class="tab-switcher">
+            <button class="tab-btn active" id="tab-client" onclick="switchTab('client')">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+                Client Portal
+            </button>
+            <button class="tab-btn" id="tab-admin" onclick="switchTab('admin')">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                Cyber Command
+            </button>
+            <div class="tab-pill" id="tab-pill"></div>
+        </div>
+    </div>
+
+    <div class="nav-right">
+        <div class="nav-live-badge" id="nav-live-badge">
+            <span class="live-dot"></span>
+            <span id="nav-status-text">LIVE</span>
+        </div>
+        <a href="/" class="nav-avatar" title="Sign Out">SR</a>
+    </div>
+</nav>
+
+<!-- ══════════════════════ CLIENT PORTAL ══════════════════════ -->
+<div id="view-client" class="view active">
+
+    <!-- Hero Banner -->
+    <div class="client-hero">
+        <div class="hero-left">
+            <div class="hero-greeting">Good morning,</div>
+            <div class="hero-name">Santanu Roy</div>
+            <div class="hero-acc">
+                <span class="acc-badge">SAVINGS</span>
+                <span class="acc-num">XXXX XXXX 4892</span>
+            </div>
+        </div>
+        <div class="hero-right">
+            <div class="security-badge" id="security-badge">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                Account Secured
+            </div>
+            <div class="hero-date" id="hero-date"></div>
+        </div>
+    </div>
+
+    <!-- Quick Actions (Desktop Only) -->
+    <div class="client-section desktop-only-actions">
+        <div class="quick-actions">
+            <button class="qa-btn" onclick="showSection('transfer')">
+                <div class="qa-icon send">↗</div>
+                <span>Send Money</span>
+            </button>
+            <button class="qa-btn" onclick="showSection('profile')">
+                <div class="qa-icon profile">👤</div>
+                <span>My Profile</span>
+            </button>
+            <button class="qa-btn" onclick="switchTab('admin')">
+                <div class="qa-icon security">🛡️</div>
+                <span>Security</span>
+            </button>
+            <button class="qa-btn" onclick="showSection('history')">
+                <div class="qa-icon history">📋</div>
+                <span>History</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Account Balance Cards -->
+    <div class="client-section">
+        <div class="section-title">Your Accounts</div>
+        <div class="account-cards-row">
+            <div class="account-card primary-card">
+                <div class="ac-top">
+                    <span class="ac-type">Savings Account</span>
+                    <button class="balance-toggle" id="toggle-bal" onclick="toggleBalance()" title="Show/Hide Balance">
+                        <svg id="eye-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                    </button>
+                </div>
+                <div class="ac-balance" id="savings-balance">₹ 8,42,390.00</div>
+                <div class="ac-footer">
+                    <span class="ac-num-small">XXXX XXXX 4892</span>
+                    <span class="ac-status">Active ✓</span>
+                </div>
+            </div>
+            <div class="account-card fd-card">
+                <div class="ac-top">
+                    <span class="ac-type">Fixed Deposit</span>
+                    <span class="ac-badge-sm">7.2% p.a.</span>
+                </div>
+                <div class="ac-balance" id="fd-balance">₹ 25,00,000.00</div>
+                <div class="ac-footer">
+                    <span class="ac-num-small">Matures Dec 2026</span>
+                    <span class="ac-status">Earning ↑</span>
+                </div>
+            </div>
+            <div class="account-card credit-card-el">
+                <div class="ac-top">
+                    <span class="ac-type">Credit Card</span>
+                    <span class="ac-badge-sm risk">2.5% used</span>
+                </div>
+                <div class="ac-balance credit-used">₹ 12,400.00</div>
+                <div class="credit-bar-wrap">
+                    <div class="credit-bar"><div class="credit-fill" style="width:2.5%"></div></div>
+                    <span class="credit-limit-label">Limit: ₹ 5,00,000</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Transfer + Profile -->
+    <div class="client-section" id="section-transfer-profile">
+        <div class="forms-wrapper">
+            <!-- Funds Transfer -->
+            <div id="section-transfer">
+                <div class="client-card">
+                    <div class="cc-header">
+                        <div class="cc-header-icon send-icon">↗</div>
+                        <div>
+                            <div class="cc-title">Send Money</div>
+                            <div class="cc-sub">NEFT · RTGS · IMPS · SWIFT</div>
+                        </div>
+                    </div>
+                    <form id="transfer-form" class="cc-body" novalidate>
+                        <div class="field-group">
+                            <label class="field-label">Beneficiary Account Number</label>
+                            <input type="text" id="recipient-acc" class="field-input" placeholder="Enter account number" required>
+                            <span class="field-hint" id="recipient-hint"></span>
+                        </div>
+                        <div class="field-row">
+                            <div class="field-group">
+                                <label class="field-label">Amount (₹)</label>
+                                <input type="number" id="transfer-amount" class="field-input" placeholder="0.00" min="1" required>
+                            </div>
+                            <div class="field-group">
+                                <label class="field-label">Transfer Mode</label>
+                                <select id="transfer-type" class="field-select">
+                                    <option value="NEFT">NEFT</option>
+                                    <option value="RTGS">RTGS (High Value)</option>
+                                    <option value="IMPS">IMPS (Instant)</option>
+                                    <option value="SWIFT">SWIFT (International)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="field-group">
+                            <label class="field-label">Remarks (Optional)</label>
+                            <input type="text" id="transfer-remarks" class="field-input" placeholder="Payment for services">
+                        </div>
+                        <button type="submit" class="action-btn primary-btn" id="btn-transfer">
+                            <span id="btn-transfer-text">Initiate Transfer</span>
+                            <span id="btn-transfer-loader" class="btn-loader d-none">●●●</span>
+                        </button>
+                        <div id="transfer-toast" class="field-toast d-none"></div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Profile Management -->
+            <div id="section-profile">
+                <div class="client-card">
+                    <div class="cc-header">
+                        <div class="cc-header-icon profile-icon">👤</div>
+                        <div>
+                            <div class="cc-title">Profile Settings</div>
+                            <div class="cc-sub">Update personal credentials</div>
+                        </div>
+                    </div>
+                    <form id="profile-form" class="cc-body" novalidate>
+                        <div class="field-group">
+                            <label class="field-label">Registered Mobile</label>
+                            <input type="tel" id="phone-number" class="field-input" placeholder="+91 98XXXXXXXX">
+                        </div>
+                        <div class="field-group">
+                            <label class="field-label">Email Address</label>
+                            <input type="email" id="email-addr" class="field-input" placeholder="you@example.com">
+                        </div>
+                        <div class="field-group">
+                            <label class="field-label">Mailing Address</label>
+                            <input type="text" id="address-field" class="field-input" placeholder="Street, City, PIN">
+                        </div>
+                        <button type="submit" class="action-btn secondary-btn" id="btn-profile">
+                            <span id="btn-profile-text">Save Changes</span>
+                            <span id="btn-profile-loader" class="btn-loader d-none">●●●</span>
+                        </button>
+                        <div id="profile-toast" class="field-toast d-none"></div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Transaction History -->
+    <div class="client-section" id="section-history">
+        <div class="section-title-row">
+            <div class="section-title">Recent Transactions</div>
+            <div class="section-count" id="txn-count">7 records</div>
+        </div>
+        <div class="client-card">
+            <div class="txn-table-wrap">
+                <table class="txn-table" id="txn-table">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Description</th>
+                            <th>Ref</th>
+                            <th class="text-end">Amount</th>
+                        </tr>
+                    </thead>
+                    <tbody id="txn-body">
+                        <!-- Injected by JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Correlation Bridge -->
+    <div class="client-section">
+        <div class="correlation-bridge" id="correlation-bridge">
+            <div class="cb-left">
+                <div class="cb-icon">⚡</div>
+                <div class="cb-text">
+                    <div class="cb-title">AegisQuant Threat Engine Active</div>
+                    <div class="cb-sub">All transactions are being cross-correlated with live cyber-telemetry in real time. Switch to Cyber Command to monitor correlated alerts.</div>
+                </div>
+            </div>
+            <button class="cb-btn" onclick="switchTab('admin')">
+                View Threat Feed
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+        </div>
+    </div>
+    
+    <!-- Mobile Bottom Navigation -->
+    <div class="mobile-nav">
+        <button class="mobile-nav-btn active" onclick="showSection('home', this)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            <span>Home</span>
+        </button>
+        <button class="mobile-nav-btn" onclick="showSection('transfer', this)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            <span>Transfer</span>
+        </button>
+        <button class="mobile-nav-btn" onclick="showSection('history', this)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+            <span>History</span>
+        </button>
+        <button class="mobile-nav-btn" onclick="showSection('profile', this)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <span>Profile</span>
+        </button>
+    </div>
+</div>
+
+
+<!-- ══════════════════════ ADMIN COMMAND CENTER ══════════════════════ -->
+<div id="view-admin" class="view">
+    <div class="admin-wrap">
+
+        <!-- Metrics Ribbon -->
+        <div class="metrics-ribbon">
+            <div class="metric-card">
+                <div class="metric-icon-wrap health-icon">🛡️</div>
+                <div class="metric-body">
+                    <div class="metric-label">System Health</div>
+                    <div class="metric-val green" id="health-index">98.5%</div>
+                    <div class="metric-bar-wrap"><div class="metric-bar health-bar" id="health-bar" style="width:98.5%"></div></div>
+                </div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-icon-wrap alert-icon">📊</div>
+                <div class="metric-body">
+                    <div class="metric-label">Alerts Triaged</div>
+                    <div class="metric-val blue" id="alerts-triaged">1,204</div>
+                    <div class="metric-sub">Last 24 hours</div>
+                </div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-icon-wrap fp-icon">🎯</div>
+                <div class="metric-body">
+                    <div class="metric-label">False Positive Rate</div>
+                    <div class="metric-val cyan" id="false-positive">4.2%</div>
+                    <div class="metric-sub">XAI Precision Score</div>
+                </div>
+            </div>
+            <div class="metric-card quantum-metric">
+                <div class="metric-icon-wrap quantum-icon">⬡</div>
+                <div class="metric-body">
+                    <div class="metric-label">Quantum / SNDL</div>
+                    <div class="metric-val purple" id="quantum-status">SECURE</div>
+                    <div class="metric-sub">Exfiltration Monitor</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Filter Bar -->
+        <div class="filter-bar">
+            <div class="filter-label">Filter by Severity:</div>
+            <button class="filter-btn active" data-filter="all" onclick="setFilter(this,'all')">All</button>
+            <button class="filter-btn" data-filter="danger" onclick="setFilter(this,'danger')">🔴 Critical</button>
+            <button class="filter-btn" data-filter="quantum" onclick="setFilter(this,'quantum')">🔵 Quantum</button>
+            <button class="filter-btn" data-filter="warning" onclick="setFilter(this,'warning')">🟡 Warning</button>
+            <button class="filter-btn" data-filter="success" onclick="setFilter(this,'success')">🟢 Safe</button>
+        </div>
+
+        <!-- Main Grid -->
+        <div class="admin-grid">
+            <!-- Left: Alert Stream -->
+            <div class="admin-left">
+                <div class="panel-hdr">
+                    <div class="phdr-left">
+                        <span class="pulse-dot"></span>
+                        Live Threat Timeline
+                    </div>
+                    <span class="alert-count-badge" id="alert-count-badge">0 alerts</span>
+                </div>
+                <div class="alert-stream" id="alert-stream">
+                    <div class="stream-empty">Loading threat feed…</div>
+                </div>
+            </div>
+
+            <!-- Right: XAI Console -->
+            <div class="admin-right">
+                <div class="panel-hdr">
+                    <div class="phdr-left">
+                        <span>🧠</span> XAI Diagnostic Console
+                    </div>
+                </div>
+                <div class="xai-panel">
+                    <!-- Default empty state -->
+                    <div id="xai-empty" class="xai-empty">
+                        <div class="xai-empty-gfx">
+                            <div class="xai-ring ring1"></div>
+                            <div class="xai-ring ring2"></div>
+                            <div class="xai-ring ring3"></div>
+                            <div class="xai-center-icon">🔍</div>
+                        </div>
+                        <div class="xai-empty-title">No Alert Selected</div>
+                        <div class="xai-empty-sub">Click any threat event in the timeline to load its Explainable AI correlation analysis here.</div>
+                    </div>
+
+                    <!-- Filled state -->
+                    <div id="xai-filled" class="xai-filled d-none">
+                        <!-- Header -->
+                        <div class="xai-hdr">
+                            <div class="xai-severity-tag" id="xai-sev-tag"></div>
+                            <div class="xai-source-tag" id="xai-source-tag"></div>
+                        </div>
+                        <div class="xai-title" id="xai-title"></div>
+
+                        <!-- Meta Row -->
+                        <div class="xai-meta-row">
+                            <div class="xai-meta-item">
+                                <div class="xmi-label">Correlation ID</div>
+                                <div class="xmi-val mono" id="xai-id"></div>
+                            </div>
+                            <div class="xai-meta-item">
+                                <div class="xmi-label">Timestamp</div>
+                                <div class="xmi-val mono" id="xai-ts"></div>
+                            </div>
+                        </div>
+
+                        <!-- Risk Score Bar -->
+                        <div class="risk-score-wrap">
+                            <div class="risk-score-hdr">
+                                <span class="rs-label">Risk Score</span>
+                                <span class="rs-val" id="xai-risk-val">0%</span>
+                            </div>
+                            <div class="risk-bar-bg">
+                                <div class="risk-bar-fill" id="xai-risk-bar" style="width:0%"></div>
+                            </div>
+                        </div>
+
+                        <!-- Description -->
+                        <div class="xai-section-label">Event Description</div>
+                        <div class="xai-desc" id="xai-desc"></div>
+
+                        <!-- Decision Path -->
+                        <div class="xai-section-label">XAI Root Cause Decision Path</div>
+                        <div class="xai-code-block" id="xai-path"></div>
+
+                        <!-- Action Zone -->
+                        <div class="xai-action-zone">
+                            <div class="xai-section-label">Kill-Chain Disruption Protocol</div>
+                            <div class="xai-remediation" id="xai-remediation"></div>
+                            <button id="btn-remediate" class="remediate-btn">
+                                <span id="btn-rem-text">⚡ Execute Remediation</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
